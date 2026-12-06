@@ -33,7 +33,7 @@ Formato: Como <ator>, quero <ação>, para <benefício>.
 - US15 — Como dono quero cadastrar profissionais para divisão de tarefas e maior quantidade de escolha para o cliente **(MVP)**
 - US16 — Como dono quero cadastrar horário de funcionamento para definir os horários de agendamentos **(MVP)**
 - US17 — Como cliente quero poder agendar horário na barbearia de escolha para o pedido do serviço e melhor organização  **(MVP)**
-- US18 — Como cliente quero pesquisar pela barbearia com filtros de acordo com preço, serviços, disponibilidade, avaiações e etc  **(Depois)**
+- US18 — Como cliente quero pesquisar pela barbearia com filtros de acordo com preço, serviços, disponibilidade, avaliações e etc  **(Depois)**
 
 ## 3. Regras de negócio
 - RN01 — Um agendamento só pode ser feito dentro do horário de funcionamento.
