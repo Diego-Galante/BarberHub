@@ -160,4 +160,7 @@ Iremos criar uma tabela para caso tenha algum dia que a barbearia ou um profissi
 - Status vai ter três enumerações: Completed, Canceled, Scheduled 
 - o break_start e o break_end foi adicionado para caso tenha pausas entre os hórarios de funcionamento, assim poderia adicionar, por exemplo, uma pausa para o almoço
 - o id_professionals na tabela Blocks quando vazio(NULL) quer dizer que é um bloqueio na barbearia inteira, quando não é vazio quer dizer que o bloqueio é só no profissional o "bloqueio"
+- o profissional do agendamento/bloqueio precisa ser da mesma barbearia, isso será verificado no código
+- Enumns Role e Status vão ser escritas em maiúsculo: STATUS e ROLE
+
 

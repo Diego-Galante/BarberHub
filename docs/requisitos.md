@@ -47,6 +47,8 @@ Formato: Como <ator>, quero <ação>, para <benefício>.
 - RN07 — Um agendamento não pode se sobrepor sobre outro no calendário da barbearia se for com o mesmo profissional.
 - RN08 — Um agendamento pode ser cancelado pelo dono sem restrições de tempo contando que ofereça motivo no cancelamento. **(Dono)**
 - RN09 - Uma pausa no horário de funcionamento deve estar entre o horário final da primeira linha e o horário inicial da segunda linha. 
+- RN10 - Não dá para agendar num horário bloqueado;
+- RN11 - não dá para criar um bloqueio sobre agendamentos ativos (eles precisam ser cancelados antes).
 
 ## 4. Escopo
 ### MVP (entra agora)
@@ -57,6 +59,7 @@ Formato: Como <ator>, quero <ação>, para <benefício>.
 - Visualizar Agendamentos
 - Sistema de Procura de Barbearias (pesquisa simples por nome ou cidade)
 - Sistema de pausa no horário de funcionamento
+- Sistema de Bloqueio de barbearia/profissionais
 ### Depois (fora do MVP)
 - Avaliações
 - Pagamento Integrado
