@@ -35,7 +35,7 @@ Formato: Como <ator>, quero <ação>, para <benefício>.
 - US17 — Como cliente quero poder agendar horário na barbearia de escolha para o pedido do serviço e melhor organização  **(MVP)**
 - US18 — Como cliente quero pesquisar pela barbearia com filtros de acordo com preço, serviços, disponibilidade, avaliações e etc  **(Depois)**
 - US19 - Como dono quero ter a opção de colocar pausas entre os horários de funcionamento para melhor organização e possibilidade de ter duas linhas de horário **(MVP)**
-- 
+- US20 - Como dono quero bloquear um dia/horário da barbearia ou profissional para casos de indisponibilidade por alguma razão **(MVP)**
 
 ## 3. Regras de negócio
 - RN01 — Um agendamento só pode ser feito dentro do horário de funcionamento.
