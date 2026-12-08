@@ -12,9 +12,8 @@
 - **BarberShop 1:N Scheduling:** uma barbearia possui vários agendamentos; cada agendamento pertence a uma única barbearia.
 - **BarberShop 1:N BusinessHours:** uma barbearia possui vários horários de funcionamento; cada horário de funcionamento pertence a uma única barbearia.
 - **Professional N:N Service:** um profissional realiza vários serviços; cada serviço é realizado por vários profissionais.
-
-## Relacionamentos Especiais
-- **Block**: uma barbearia/profissional pode ficar indisponível em algum momento por diversos motivos, logo essa tabela proporciona esse sistema
+- **Professional 1:N Block:** um profissional pode ter várias folgas/imprevistos; cada bloqueio é de um profissional
+- **BarberShop 1:N Block:** uma barbearia pode fechar em vários dias não típicos; cada bloqueio é de uma barbearia
 
 ## Enumerações
 - **Role:** 
