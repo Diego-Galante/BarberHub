@@ -13,6 +13,9 @@
 - **BarberShop 1:N BusinessHours:** uma barbearia possui vários horários de funcionamento; cada horário de funcionamento pertence a uma única barbearia.
 - **Professional N:N Service:** um profissional realiza vários serviços; cada serviço é realizado por vários profissionais.
 
+## Relacionamentos Especiais
+- **Block**: uma barbearia/profissional pode ficar indisponível em algum momento por diversos motivos, logo essa tabela proporciona esse sistema
+
 ## Enumerações
 - **Role:** 
     - CLIENT: cliente do sistema
@@ -26,3 +29,4 @@
 - EndsAt no Scheduling é melhor pois caso seja calculado na hora a partir do StartsAt e Duration(Service) pode dar conflito de horários de agendamento caso haja uma alteração na duração do serviço.
 - No DayOfWeek é utilizada a convenção de que o número 0 representa o Domingo e o 6 seria o sábado, sendo assim os outros dias da semana seguindo a ordem: 1 - segunda-feira, 2 - terça-feira ...
 - Client e Owner viraram um User só por apresentarem os mesmas informações na hora do cadastro, logo muda apenas a Role que vão atuar dentro do sistema
+- Block foi adicionado para proporcionar ao dono maior controle sobre o horário de funcionamento da barbearia

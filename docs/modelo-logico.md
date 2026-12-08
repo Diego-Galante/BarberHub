@@ -3,12 +3,12 @@
 - BarberShops(**id_barbershops**, name, email, phone, city, address)
 - Professionals(**id_professionals**, name, active)
 - Services(**id_services**, name, price, duration, image_url)
-- Scheduling(**id_scheduling**, starts_at, ends_at, cancel_reason, status)
-- BusinessHours(**id_businesshours**, day_of_week, opens_at, closes_at)
+- Schedulings(**id_schedulings**, starts_at, ends_at, cancel_reason, status)
+- BusinessHours(**id_businesshours**, day_of_week, opens_at, closes_at, break_start, break_end)
 ## Relacionamento N:N
 ### Professionals N:N Services
 Iremos criar uma outra tabela com chaves primárias de Services e Professionals
-- Work(*id_work*,***id_professionals***, ***id_services***)
+- Works(*id_works*,***id_professionals***, ***id_services***)
     *id_professionals* referencia Professionals
     *id_services* referencia Services
 
@@ -17,21 +17,21 @@ Iremos criar uma outra tabela com chaves primárias de Services e Professionals
 Iremos modificar a tabela BarberShops inserindo a chave primária de Users
 - BarberShops(**id_barbershops**, name, email, phone, city, address, ***id_users***)
     ***id_users**** referencia Users
-### Users 1:N Scheduling
-Iremos modificar a tabela Scheduling inserindo a chave primária de Users
-- Scheduling(**id_scheduling**, starts_at, ends_at, cancel_reason, status, ***id_users***)
+### Users 1:N Schedulings
+Iremos modificar a tabela Schedulings inserindo a chave primária de Users
+- Schedulings(**id_schedulings**, starts_at, ends_at, cancel_reason, status, ***id_users***)
     ***id_users*** referencia Users
-### BarberShops 1:N Scheduling
-Iremos modificar a tabela Scheduling inserindo a chave primária de BarberShops
-- Scheduling(**id_scheduling**, starts_at, ends_at, cancel_reason, status, ***id_users***, ***id_barbershops***)
+### BarberShops 1:N Schedulings
+Iremos modificar a tabela Schedulings inserindo a chave primária de BarberShops
+- Schedulings(**id_schedulings**, starts_at, ends_at, cancel_reason, status, ***id_users***, ***id_barbershops***)
     ***id_barbershops*** referencia BarberShops
-### Services 1:N Scheduling
-Iremos modificar a tabela Scheduling inserindo a chave primária de Services
-- Scheduling(**id_scheduling**, starts_at, ends_at, cancel_reason, status, ***id_users***,        ***id_barbershops***, ***id_services***)
+### Services 1:N Schedulings
+Iremos modificar a tabela Schedulings inserindo a chave primária de Services
+- Schedulings(**id_schedulings**, starts_at, ends_at, cancel_reason, status, ***id_users***,        ***id_barbershops***, ***id_services***)
     ***id_services*** referencia Services
-### Professionals 1:N Scheduling
-Iremos modificar a tabela Scheduling inserindo a chave primária de Professionals
-- Scheduling(**id_scheduling**, starts_at, ends_at, cancel_reason, status, ***id_users***,        ***id_barbershops***, ***id_services***, ***id_professionals***)
+### Professionals 1:N Schedulings
+Iremos modificar a tabela Schedulings inserindo a chave primária de Professionals
+- Schedulings(**id_schedulings**, starts_at, ends_at, cancel_reason, status, ***id_users***,        ***id_barbershops***, ***id_services***, ***id_professionals***)
     ***id_professionals*** referencia Professionals
 ### BarberShops 1:N Services
 Iremos modificar a tabela Services inserindo a chave primária de BarberShops
@@ -39,21 +39,29 @@ Iremos modificar a tabela Services inserindo a chave primária de BarberShops
     ***id_barbershops*** referencia BarberShops
 ### BarberShops 1:N BusinessHours
 Iremos modificar a tabela BusinessHours inserindo a chave primária de BarberShops
-- BusinessHours(**id_businesshours**, day_of_week, opens_at, closes_at, ***id_barbershops***)
+- BusinessHours(**id_businesshours**, day_of_week, opens_at, closes_at,break_start, break_end, ***id_barbershops***)
     ***id_barbershops*** referencia BarberShops
 ### BarberShops 1:N Professionals
 Iremos modificar a tabela Professionals inserindo a chave primária de BarberShops
 - Professionals(**id_professionals**, name, active,***id_barbershops***)
     ***id_barbershops*** referencia BarberShops
 
+## Casos especiais
+Iremos criar uma tabela para caso tenha algum dia que a barbearia ou um profissional não vai estar disponível por algum motivo o dono conseguir "bloquear" a barbearia/profissional
+- Blocks( **id_block**, ***id_barbershops***, ***id_professionals***, starts_at, ends_at, reason)
+    ***id_barbershops*** referencia BarberShops
+    ***id_professionals*** referencia Professionals
+
 # Tabelas Finais
 - Users(**id_users**, name, email, phone, password, role)
 - BarberShops(**id_barbershops**, name, email, phone, city, address, ***id_users***)
 - Professionals(**id_professionals**, name, active,***id_barbershops***)
 - Services(**id_services**, name, price, duration, image_url, ***id_barbershops***)
-- Scheduling(**id_scheduling**, starts_at, ends_at, cancel_reason, status, ***id_users***,        ***id_barbershops***, ***id_services***, ***id_professionals***)
-- BusinessHours(**id_businesshours**, day_of_week, opens_at, closes_at, ***id_barbershops***)
-- Work(**id_work**,***id_professionals***, ***id_services***)
+- Schedulings(**id_schedulings**, starts_at, ends_at, cancel_reason, status, ***id_users***,        ***id_barbershops***, ***id_services***, ***id_professionals***)
+- BusinessHours(**id_businesshours**, day_of_week, opens_at, closes_at,break_start, break_end, ***id_barbershops***)
+- Works(**id_works**,***id_professionals***, ***id_services***)
+- Blocks( **id_block**, ***id_barbershops***, ***id_professionals***, starts_at, ends_at, reason)
+
 
 # Tipos e restrições
 #### Users
@@ -95,9 +103,9 @@ Iremos modificar a tabela Professionals inserindo a chave primária de BarberSho
         ***id_barbershops***(FK): INT NOT NULL REFERENCES barbershops(id_barbershops) ON DELETE CASCADE
 )
 
-#### Scheduling
+#### Schedulings
 (
-        **id_scheduling**(PK):SERIAL NOT NULL UNIQUE, 
+        **id_schedulings**(PK):SERIAL NOT NULL UNIQUE, 
         starts_at: TIMESTAMPTZ NOT NULL, 
         ends_at: TIMESTAMPTZ NOT NULL, 
         cancel_reason: TEXT, 
@@ -114,25 +122,42 @@ Iremos modificar a tabela Professionals inserindo a chave primária de BarberSho
         **id_businesshours**(PK): SERIAL NOT NULL UNIQUE, 
         day_of_week: INTEGER NOT NULL CHECK (day_of_week BETWEEN 0 AND 6), 
         opens_at: TIME NOT NULL, 
-        closes_at: TIME NOT NULL, 
+        closes_at: TIME NOT NULL,
+        break_start: TIME,
+        break_end: TIME,
         ***id_barbershops***(FK): INT NOT NULL REFERENCES barbershops(id_barbershops) ON DELETE CASCADE,
         UNIQUE (id_barbershops, day_of_week),
-        CHECK (opens_at < closes_at)
+        CHECK(opens_at < closes_at),
+        CHECK (opens_at < break_start AND break_start < break_end AND break_end < closes_at),
+        CHECK ((break_start IS NULL) = (break_end IS NULL))
 )
 
-#### Work
+#### Works
 (
-        **id_work**(PK): SERIAL NOT NULL UNIQUE,
+        **id_works**(PK): SERIAL NOT NULL UNIQUE,
         ***id_professionals***(FK): INT NOT NULL REFERENCES professionals(id_professionals) ON DELETE CASCADE, 
         ***id_services***(FK): INT NOT NULL REFERENCES services(id_services) ON DELETE CASCADE,
         UNIQUE(id_professionals, id_services)
 )
+#### Blocks
+(
+        **id_blocks**(PK): SERIAL NOT NULL UNIQUE,
+        ***id_barbershops***(FK): INT NOT NULL REFERENCES barbershops(id_barbershops) ON DELETE CASCADE,
+        ***id_professionals***(FK): INT NULL REFERENCES professionals(id_professionals) ON DELETE CASCADE,
+        starts_at: TIMESTAMPTZ NOT NULL,
+        ends_at: TIMESTAMPTZ NOT NULL,
+        reason: text,
+        CHECK (starts_at < ends_at)
+        
+)
 
 
 # Decisões
-- O id_babershops foi inserido no Scheduling por ser uma relação N:1 logo é mais simples guardar o id_barbershops no Scheduling do que uma lista com todos os agendamentos em BarberShop, além de facilitar as consultas dos agendamentos de uma barbearia, já que se não tivesse a consulta teria que seguir um "caminho" pelos profissionais da barbearia
+- O id_babershops foi inserido no Schedulings por ser uma relação N:1 logo é mais simples guardar o id_barbershops no Schedulings do que uma lista com todos os agendamentos em BarberShop, além de facilitar as consultas dos agendamentos de uma barbearia, já que se não tivesse a consulta teria que seguir um "caminho" pelos profissionais da barbearia
 - O UNIQUE em barbershops.email/users.phone/users.email foram de propósito para não haver usuários/barbearias com as mesmas informações e para evitar a criação de várias contas com  o mesmo endereço email ou telefone
 - o barbershops.name não é UNIQUE pois pode haver uma rede de barbearias que atendem em diferentes lugares
 - Role vai ter dois enumerações: Client, Owner
 - Status vai ter três enumerações: Completed, Canceled, Scheduled 
+- o break_start e o break_end foi adicionado para caso tenha pausas entre os hórarios de funcionamento, assim poderia adicionar, por exemplo, uma pausa para o almoço
+- o id_professionals na tabela Blocks quando vazio(NULL) quer dizer que é um bloqueio na barbearia inteira, quando não é vazio quer dizer que o bloqueio é só no profissional o "bloqueio"
 

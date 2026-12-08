@@ -34,6 +34,8 @@ Formato: Como <ator>, quero <ação>, para <benefício>.
 - US16 — Como dono quero cadastrar horário de funcionamento para definir os horários de agendamentos **(MVP)**
 - US17 — Como cliente quero poder agendar horário na barbearia de escolha para o pedido do serviço e melhor organização  **(MVP)**
 - US18 — Como cliente quero pesquisar pela barbearia com filtros de acordo com preço, serviços, disponibilidade, avaliações e etc  **(Depois)**
+- US19 - Como dono quero ter a opção de colocar pausas entre os horários de funcionamento para melhor organização e possibilidade de ter duas linhas de horário **(MVP)**
+- 
 
 ## 3. Regras de negócio
 - RN01 — Um agendamento só pode ser feito dentro do horário de funcionamento.
@@ -44,6 +46,7 @@ Formato: Como <ator>, quero <ação>, para <benefício>.
 - RN06 — Dono pode ver todos os agendamentos da barbearia, o cliente apenas os dele (Vale para cancelamentos).
 - RN07 — Um agendamento não pode se sobrepor sobre outro no calendário da barbearia se for com o mesmo profissional.
 - RN08 — Um agendamento pode ser cancelado pelo dono sem restrições de tempo contando que ofereça motivo no cancelamento. **(Dono)**
+- RN09 - Uma pausa no horário de funcionamento deve estar entre o horário final da primeira linha e o horário inicial da segunda linha. 
 
 ## 4. Escopo
 ### MVP (entra agora)
@@ -53,6 +56,7 @@ Formato: Como <ator>, quero <ação>, para <benefício>.
 - Cancelamento de Agendamentos
 - Visualizar Agendamentos
 - Sistema de Procura de Barbearias (pesquisa simples por nome ou cidade)
+- Sistema de pausa no horário de funcionamento
 ### Depois (fora do MVP)
 - Avaliações
 - Pagamento Integrado
