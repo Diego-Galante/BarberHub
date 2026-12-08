@@ -20,7 +20,7 @@
 - **Status:**
     - SCHEDULED:  não concluído ainda
     - COMPLETED:  já finalizado
-    - CANCELLED: agendamento cancelado
+    - CANCELED: agendamento cancelado
 ## Decisões
 - Price é Decimal por não apresentar certas inconsistências na hora de somar valores como: 0.1 + 0.2 = 0.30000000000000004
 - EndsAt no Scheduling é melhor pois caso seja calculado na hora a partir do StartsAt e Duration(Service) pode dar conflito de horários de agendamento caso haja uma alteração na duração do serviço.
