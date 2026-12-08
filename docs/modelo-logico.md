@@ -48,7 +48,7 @@ Iremos modificar a tabela Professionals inserindo a chave primária de BarberSho
 
 ## Casos especiais
 Iremos criar uma tabela para caso tenha algum dia que a barbearia ou um profissional não vai estar disponível por algum motivo o dono conseguir "bloquear" a barbearia/profissional
-- Blocks( **id_block**, ***id_barbershops***, ***id_professionals***, starts_at, ends_at, reason)
+- Blocks( **id_blocks**, ***id_barbershops***, ***id_professionals***, starts_at, ends_at, reason)
     ***id_barbershops*** referencia BarberShops
     ***id_professionals*** referencia Professionals
 
@@ -60,7 +60,7 @@ Iremos criar uma tabela para caso tenha algum dia que a barbearia ou um profissi
 - Schedulings(**id_schedulings**, starts_at, ends_at, cancel_reason, status, ***id_users***,        ***id_barbershops***, ***id_services***, ***id_professionals***)
 - BusinessHours(**id_businesshours**, day_of_week, opens_at, closes_at,break_start, break_end, ***id_barbershops***)
 - Works(**id_works**,***id_professionals***, ***id_services***)
-- Blocks( **id_block**, ***id_barbershops***, ***id_professionals***, starts_at, ends_at, reason)
+- Blocks( **id_blocks**, ***id_barbershops***, ***id_professionals***, starts_at, ends_at, reason)
 
 
 # Tipos e restrições
