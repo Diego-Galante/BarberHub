@@ -65,7 +65,7 @@ INSERT INTO schedulings (starts_at, ends_at, status, id_users, id_barbershops, i
     -- Um agendamento não pode ser feito em um dia que a barbearia não abre, contudo o banco deixa pois será tratado no código
 
 INSERT INTO schedulings (starts_at, ends_at, status, id_users, id_barbershops, id_services, id_professionals) VALUES 
-    ('2026-12-18 15:20:00-03', '2026-12-18 15:50:00-03', 'SCHEDULED', 3, 1, 1, 1);
+    ('2026-12-14 15:20:00-03', '2026-12-14 15:50:00-03', 'SCHEDULED', 3, 1, 1, 1);
     --Query returned successfully
     -- Um agendamento de um barbeiro não sobrepõe outro agendamento dele, contudo o banco deixa pois será tratado no código
 
@@ -80,4 +80,4 @@ INSERT INTO barbershops (name, email, phone, city, address, id_users) VALUES
 
 DELETE FROM users WHERE id_users = 4;
 --ERRO:  atualização ou exclusão em tabela "barbershops" viola restrição de chave estrangeira "schedulings_id_barbershops_fkey" em "schedulings"
--- Não pode deletar a barbearia enquanto tem agendamentos e o dono não pode ser excluído enquanto tem barbearia
+-- Não pode deletar a barbearia enquanto tem agendamentos
