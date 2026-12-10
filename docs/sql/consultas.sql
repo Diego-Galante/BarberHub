@@ -60,8 +60,15 @@ FROM barbershops bs
 WHERE bs.city = 'Ribeirão Preto';
 
 -- Os bloqueios ativos num certo dia.
-SELECT bk.starts_at as inicio, bk.ends_at as final, bk.reason as motivo
+SELECT bk.starts_at AS inicio, bk.ends_at AS final, bk.reason AS motivo
 FROM blocks bk
 WHERE bk.ends_at > '2026-12-16 00:00:00-03' 
     AND bk.starts_at < '2026-12-17 00:00:00-03';
-    
+
+-- Sobreposição de horários
+SELECT sc.id_schedulings AS agendamento, sc.id_professionals AS profissional, sc.starts_at AS data_inicio, sc.ends_at AS data_final
+FROM schedulings sc
+WHERE sc.id_professionals = 1 
+    AND sc.ends_at > '2026-12-14 14:50:00-03'
+    AND sc.starts_at < '2026-12-14 15:10:00-03'
+    AND sc.status <> 'CANCELED';

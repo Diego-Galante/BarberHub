@@ -45,5 +45,5 @@ INSERT INTO schedulings (starts_at, ends_at, cancel_reason, status, id_users, id
      ('2026-12-21 15:00:00-03', '2026-12-21 15:30:00-03', 'Indisponibilidade da Barbearia', 'CANCELED', 1, 1, 1, 1 );
 
 INSERT INTO schedulings (starts_at, ends_at, status, id_users, id_barbershops, id_services, id_professionals) VALUES 
-     ('2026-12-18 15:00:00-03', '2026-12-18 15:30:00-03', 'SCHEDULED', 3, 1, 1, 1 ),
+     ('2026-12-14 15:00:00-03', '2026-12-14 15:30:00-03', 'SCHEDULED', 3, 1, 1, 1 ),
      ('2026-12-08 16:00:00-03', '2026-12-08 16:30:00-03', 'COMPLETED', 3, 1, 1, 1 );
