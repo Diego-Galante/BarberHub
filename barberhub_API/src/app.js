@@ -1,9 +1,10 @@
-var express = require('express');
-var logger = require('morgan');
+const express = require('express');
+const logger = require('morgan');
 
 
-var usersRouter = require('./routes/users');
-var app = express();
+const usersRouter = require('./routes/users');
+const healthRouter = require('./routes/health')
+const app = express();
 
 app.use(logger('dev'));
 app.use(express.json());
@@ -12,5 +13,6 @@ app.use(express.urlencoded({ extended: false }));
 
 
 app.use('/users', usersRouter);
+app.use('/health', healthRouter)
 
 module.exports = app;
