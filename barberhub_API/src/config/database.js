@@ -9,6 +9,20 @@ module.exports = {
     host: process.env.DB_HOST,
     dialect: 'postgres'
   },
-  test: { /* ... */ },
-  production: { /* ... */ },
+  test: {     
+    username: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    port: process.env.DB_PORT,
+    database: process.env.DB_NAME_TEST,
+    host: process.env.DB_HOST,
+    dialect: 'postgres' 
+},
+  production: {
+    username: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    port: process.env.DB_PORT,
+    database: process.env.DB_NAME,
+    host: process.env.DB_HOST,
+    dialect: 'postgres'
+   },
 };
