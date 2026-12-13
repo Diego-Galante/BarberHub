@@ -9,7 +9,7 @@ async function turnOn() {
         console.log('Conectado ao PostgreSQL');
         app.listen(port, () => console.log(`API rodando na porta ${port}`));
     } catch (error) {
-        console.error('Erro ao se conectar com o banco;',error.message);
+        console.error('Erro ao se conectar com o banco:',error.message);
         process.exit(1);
     }
 };
