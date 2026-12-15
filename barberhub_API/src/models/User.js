@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false,
             unique: true,
             validate: {
-                notEmpty: { msg: 'Telefone não pode ser vazio' }, len: { args: [11, 11], msg: 'Telefone tem que ter 11 dígitos'}, isNumeric: { msg: 'Telefone tem que ser numérico' } }
+                notEmpty: { msg: 'Telefone não pode ser vazio' }, len: { args: [11, 11], msg: 'Telefone tem que ter 11 dígitos' }, isNumeric: { msg: 'Telefone tem que ser numérico' }
             }
         },
         passwordHash: { type: DataTypes.TEXT, allowNull: false },
