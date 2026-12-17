@@ -23,8 +23,10 @@ module.exports = (sequelize, DataTypes) => {
     }, {
         validate: {
             startingAndEnding() {
-                if (this.startsAt >= this.endsAt) {
-                    throw new Error('A data inicial tem que ser antes da final');
+                if (this.startsAt != null && this.endsAt != null) {
+                    if (this.startsAt >= this.endsAt) {
+                        throw new Error('A data inicial tem que ser antes da final');
+                    }
                 }
             }
         }

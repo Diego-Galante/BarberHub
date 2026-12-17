@@ -17,7 +17,7 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false,
             defaultValue: 'SCHEDULED',
             validate: {
-                isIn: {args: [['SCHEDULED', 'COMPLETED', 'CANCELED']], msg: 'O status tem que estar entre os definidos'}
+                isIn: { args: [['SCHEDULED', 'COMPLETED', 'CANCELED']], msg: 'O status tem que estar entre os definidos' }
             }
         },
         userId: {
@@ -40,8 +40,10 @@ module.exports = (sequelize, DataTypes) => {
     }, {
         validate: {
             startingAndEnding() {
-                if (this.startsAt >= this.endsAt) {
-                    throw new Error('A data inicial tem que ser antes da final');
+                if (this.startsAt != null && this.endsAt != null) {
+                    if (this.startsAt >= this.endsAt) {
+                        throw new Error('A data inicial tem que ser antes da final');
+                    }
                 }
             }
         }
