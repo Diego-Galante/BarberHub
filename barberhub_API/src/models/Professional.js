@@ -19,5 +19,13 @@ module.exports = (sequelize, DataTypes) => {
         }
     }
     )
+
+    Professional.associate = (models) => {
+        Professional.hasMany(models.Appointment, { foreignKey: 'professionalId', onDelete: 'RESTRICT' });
+        Professional.belongsTo(models.Barbershop, { foreignKey: 'barbershopId', onDelete: 'CASCADE' });
+        Professional.belongsToMany(models.Service, { through: 'professional_services', foreignKey: 'professionalId', otherKey: 'serviceId' });
+        Professional.hasMany(models.Block, { foreignKey: 'professionalId', onDelete: 'CASCADE' });
+    }
+
     return Professional;
 }

@@ -32,5 +32,11 @@ module.exports = (sequelize, DataTypes) => {
         }
     }
     )
+
+    Block.associate = (models) => {
+        Block.belongsTo(models.Barbershop, { foreignKey: 'barbershopId', onDelete: 'CASCADE' });
+        Block.belongsTo(models.Professional, { foreignKey: 'professionalId', onDelete: 'CASCADE' });
+    }
+
     return Block
 }

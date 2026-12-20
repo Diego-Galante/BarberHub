@@ -54,5 +54,10 @@ module.exports = (sequelize, DataTypes) => {
             }
         }
     )
+
+    BusinessHour.associate = (models) => {
+        BusinessHour.belongsTo(models.Barbershop, { foreignKey: 'barbershopId', onDelete: 'CASCADE' });
+    }
+
     return BusinessHour
 }

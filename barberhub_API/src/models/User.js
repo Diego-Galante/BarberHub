@@ -37,5 +37,10 @@ module.exports = (sequelize, DataTypes) => {
     }
     );
 
+    User.associate = (models) => {
+        User.hasMany(models.Barbershop, { foreignKey: 'userId', onDelete: 'CASCADE' });
+        User.hasMany(models.Appointment, { foreignKey: 'userId', onDelete: 'RESTRICT' })
+    }
+
     return User;
 };

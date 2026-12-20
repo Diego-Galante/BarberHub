@@ -39,6 +39,16 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false
         },
     })
+
+    Barbershop.associate = (models) => {
+        Barbershop.belongsTo(models.User, { foreignKey: 'userId', onDelete: 'CASCADE' });
+        Barbershop.hasMany(models.Appointment, { foreignKey: 'barbershopId', onDelete: 'RESTRICT' });
+        Barbershop.hasMany(models.Service, { foreignKey: 'barbershopId', onDelete: 'CASCADE' });
+        Barbershop.hasMany(models.BusinessHour, { foreignKey: 'barbershopId', onDelete: 'CASCADE' });
+        Barbershop.hasMany(models.Professional, { foreignKey: 'barbershopId', onDelete: 'CASCADE' });
+        Barbershop.hasMany(models.Block, { foreignKey: 'barbershopId', onDelete: 'CASCADE' });
+    }
+
     return Barbershop
 }
 

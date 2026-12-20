@@ -49,5 +49,13 @@ module.exports = (sequelize, DataTypes) => {
         }
     }
     )
+
+    Appointment.associate = (models) => {
+        Appointment.belongsTo(models.User, { foreignKey: 'userId', onDelete: 'RESTRICT' });
+        Appointment.belongsTo(models.Barbershop, { foreignKey: 'barbershopId', onDelete: 'RESTRICT' });
+        Appointment.belongsTo(models.Service, { foreignKey: 'serviceId', onDelete: 'RESTRICT' });
+        Appointment.belongsTo(models.Professional, { foreignKey: 'professionalId', onDelete: 'RESTRICT' });
+    }
+
     return Appointment
 }
