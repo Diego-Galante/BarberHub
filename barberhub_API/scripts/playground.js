@@ -26,7 +26,7 @@ const br = (data) => data.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo
         console.log(countActiveProfessionals);
 
         const userSelected = await User.findOne({ where: { name: { [Op.eq]: "Claudio" } } })
-        const appointmentsClient = await Appointment.findAll({ where: { userId: { [Op.eq]: userSelected.id } }, include: [{ model: Professional }, { model: Service }], order: [['starts_at', 'ASC']] });
+        const appointmentsClient = await Appointment.findAll({ where: { userId: { [Op.eq]: userSelected.id } }, include: [{ model: Professional }, { model: Service }], order: [['starts_at', 'DESC']] });
         appointmentsClient.map(ap => {
             console.log(`${br(ap.startsAt)} | ${ap.status} | ${ap.Service.name} com ${ap.Professional.name}`);
 
