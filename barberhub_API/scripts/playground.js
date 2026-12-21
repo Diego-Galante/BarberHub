@@ -1,6 +1,6 @@
 // scripts/playground.js: consultas de estudo com o Sequelize (rode com: node scripts/playground.js)
 require('dotenv').config();
-const { Op, where } = require('sequelize');
+const { Op } = require('sequelize');
 const { sequelize, User, Barbershop, Professional, Service, Appointment } = require('../src/models');
 
 const br = (data) => data.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
@@ -26,7 +26,7 @@ const br = (data) => data.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo
         console.log(countActiveProfessionals);
 
         const userSelected = await User.findOne({ where: { name: { [Op.eq]: "Claudio" } } })
-        const appointmentsClient = await Appointment.findAll({ where: { userId: { [Op.eq]: userSelected.id } }, include: [{ model: Professional }, { model: Service }], order: [['starts_at', 'DESC']] });
+        const appointmentsClient = await Appointment.findAll({ where: { userId: { [Op.eq]: userSelected.id } }, include: [{ model: Professional }, { model: Service }], order: [['starts_at', 'ASC']] });
         appointmentsClient.map(ap => {
             console.log(`${br(ap.startsAt)} | ${ap.status} | ${ap.Service.name} com ${ap.Professional.name}`);
 
@@ -35,7 +35,7 @@ const br = (data) => data.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo
         console.log();
 
         const professionalSelected = await Professional.findOne({ where: { name: { [Op.eq]: "Carlos" } } })
-        const appointmentsProfessional = await Appointment.findAll({ where: { professionalId: { [Op.eq]: professionalSelected.id } }, include: [{ model: Professional }, { model: Service }] });
+        const appointmentsProfessional = await Appointment.findAll({ where: { professionalId: { [Op.eq]: professionalSelected.id } }, include: [{ model: Professional }, { model: Service }], order: [['starts_at', 'ASC']] });
         appointmentsProfessional.map(ap => {
             console.log(`${br(ap.startsAt)} | ${ap.status} | ${ap.Service.name} com ${ap.Professional.name}`);
 
