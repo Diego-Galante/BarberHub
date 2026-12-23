@@ -1,5 +1,5 @@
 ## FK (chave estrangeira)
-- *O que é:* A FK é uma credencial de identificação, como uma senha de identificação, que "aponta"/designa um atributo de outra tabela.
+- *O que é:* A FK é uma credencial de identificação que "aponta"/designa um atributo de outra tabela que seja sua credencial principal, é como se fosse uma cópia de uma senha para colocar em outra tabela que precisa dessa referência.
 - *Que Problema resolve:* A FK serve para resolver associações entre tabelas, em que para uma tabela necessita de outra para associar as duas
 - *Exemplo:* Uma tabela guarda a informação de pessoas e outra tabela guarda animais de estimação/pets. Portanto, um pet pode estar associado a uma pessoa(dono) e para saber os pets que são associados a uma pessoa pode-se, por exemplo, colocar uma chave estrangeira na tabela do pet que identifica o seu dono
 
@@ -26,7 +26,6 @@
             Pessoa2
             -Nome: ...
             -Idade:...
-            ...
             Pets:
                 {
                     Pet1
