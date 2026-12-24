@@ -1,5 +1,7 @@
+# README da API
+
 ## Pré-requisitos
-- [PostgreSQL](https://www.postgresql.org/download/) 18
+- [PostgreSQL](https://www.postgresql.org/download/) 16 ou superior (testado 16)
 - [NodeJS](https://nodejs.org/pt-br/download) 18 ou superior (testado 24)
 - [Git](https://git-scm.com/install/)
 
