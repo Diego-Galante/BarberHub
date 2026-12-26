@@ -14,7 +14,7 @@ app.use(express.urlencoded({ extended: false }));
 
 
 app.use('/health', healthRouter)
-app.use(errorHandler)
 app.use(notFound)
+app.use(errorHandler)
 
 module.exports = app;
