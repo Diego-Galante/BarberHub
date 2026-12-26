@@ -1,6 +1,7 @@
 const express = require('express');
 const logger = require('morgan');
 const errorHandler = require('./middlewares/errorHandler')
+const notFound = require('./middlewares/notFound')
 
 
 const healthRouter = require('./routes/health')
@@ -14,5 +15,6 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/health', healthRouter)
 app.use(errorHandler)
+app.use(notFound)
 
 module.exports = app;
