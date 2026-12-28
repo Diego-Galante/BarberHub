@@ -3,7 +3,7 @@ const { ValidationError, UniqueConstraintError } = require('sequelize')
 
 function errorHandler(err, req, res, next) {
     if (err instanceof AppError) {
-        return res.status(err.statusCode).json({ error: { message: err.message } })
+        return res.status(err.statusCode).json({ error: { message: err.message, details: err.details } })
     }
     if (err instanceof UniqueConstraintError) {
         return res.status(409).json({ error: { message: 'Dados já existentes', details: err.errors.map((erro) => erro.message) } })
