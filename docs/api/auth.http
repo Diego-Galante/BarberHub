@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:3000
+
+### Cadastrar um usuário (201)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "alex",
+  "email": "alex@exemplo.com",
+  "phone": "11900000001",
+  "password": "123456789",
+  "role": "CLIENT"
+}
+
+### Cadastrar usuário sem nome (400)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "exemplo2@gmail.com",
+  "phone": "11900000002",
+  "password": "12345678910",
+  "role": "OWNER"
+}
+
+### Cadastrar usuário com email já existente (409)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "alex santos",
+  "email": "alex@exemplo.com",
+  "phone": "11900000003",
+  "password": "1234567891011",
+  "role": "OWNER"
+}
